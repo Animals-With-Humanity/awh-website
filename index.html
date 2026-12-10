@@ -246,21 +246,17 @@
 
   <!-- NOTIFICATION BAR -->
   <div id="notification-bar"
-        class="fixed top-0 w-full z-[60] bg-brand-yellow text-brand-dark px-4 py-2 shadow-md transition-transform duration-300 transform translate-y-0 ">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        class="fixed top-0 inset-x-0 z-[60] bg-brand-yellow text-brand-dark px-3 sm:px-4 py-2 shadow-md">
+    <div class="max-w-7xl mx-auto flex items-start sm:items-center gap-2">
       <a href="https://pawse.awhbharat.org/" target="_blank" rel="noopener noreferrer"
-        class="flex-1 text-center font-bold text-sm md:text-base hover:underline flex items-center justify-center gap-2">
-        <span
-          class="bg-white text-xs px-2 py-0.5 rounded-full border border-brand-dark/20 uppercase tracking-wider">New</span>
-        <span class="font-semibold text-sm md:text-base leading-tight
-                       group-hover:underline underline-offset-4">
-         🎉 Exciting News:  
-<span class="font-extrabold">Pawse 2027 is coming</span> !!  
-<span class="opacity-80 max-[506px]:whitespace-nowrap">Check out the latest updates, relive our past experience, and explore how you can sponsor, book a stall, or volunteer for Pawse.</span>
+        class="flex-1 min-w-0 text-sm md:text-base font-semibold leading-snug hover:underline">
+        <span class="inline-flex items-center gap-2 align-middle">
+          <span class="shrink-0 bg-white text-[10px] sm:text-xs px-2 py-0.5 rounded-full border border-brand-dark/20 uppercase tracking-wider">New</span>
+          <span>🎉 <span class="font-extrabold">Pawse 2027 is coming.</span></span>
         </span>
-
+        <span class="block sm:inline font-medium opacity-80"> Check out the latest updates, relive our past experience, and explore how you can sponsor, book a stall, or volunteer for Pawse.</span>
       </a>
-      <button id="close-notification" class="ml-4 p-1 hover:bg-black/10 rounded-full transition"
+      <button id="close-notification" class="shrink-0 p-1 hover:bg-black/10 rounded-full transition"
         aria-label="Close Notification">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
@@ -1878,8 +1874,11 @@
         // Initial update
         updateNavPosition();
 
-        // Update on resize
+        // Update when the bar wraps or the window changes size
         window.addEventListener("resize", updateNavPosition);
+        if (window.ResizeObserver) {
+          new ResizeObserver(updateNavPosition).observe(notificationBar);
+        }
 
         // Close handler
         closeBtn.addEventListener("click", () => {
@@ -2337,61 +2336,6 @@ ${event.buttonText}
     }
     function closeEventPopup() {
       document.getElementById("event-popup").classList.add("hidden");
-
-      // On small screens the rabies popup waits for this card to clear before showing.
-      if (!isDesktopViewport()) showRabiesPopup(100);
-    }
-
-    /* ============================================================
-      MISSION RABIES POPUP
-      ============================================================ */
-
-    let rabiesPopupShown = false;
-
-    function isDesktopViewport() {
-      return window.matchMedia("(min-width: 768px)").matches;
-    }
-
-    function showRabiesPopup(delay) {
-      const popup = document.getElementById("rabies-popup");
-
-      // Guard: only ever reveal once per page load, and never if the markup is absent.
-      if (!popup || rabiesPopupShown) return;
-
-      rabiesPopupShown = true;
-
-      setTimeout(() => {
-        popup.classList.remove("hidden");
-
-        setTimeout(() => {
-          popup.classList.remove("translate-y-10", "opacity-0");
-        }, 50);
-      }, delay);
-    }
-
-    function closeRabiesPopup() {
-      const popup = document.getElementById("rabies-popup");
-
-      if (!popup) return;
-
-      popup.classList.add("translate-y-10", "opacity-0");
-
-      setTimeout(() => popup.classList.add("hidden"), 400);
-    }
-
-    function initRabiesPopup() {
-      // Desktop has room for both cards (event popup right, rabies popup left).
-      if (isDesktopViewport()) {
-        showRabiesPopup(4000);
-        return;
-      }
-
-      // Mobile: show only if the event popup never appeared, to avoid stacked cards.
-      setTimeout(() => {
-        const eventPopup = document.getElementById("event-popup");
-
-        if (!eventPopup || eventPopup.classList.contains("hidden")) showRabiesPopup(0);
-      }, 4000);
     }
 
     /* INIT */
@@ -2400,8 +2344,6 @@ ${event.buttonText}
       renderEvents();
 
       showEventPopup();
-
-      // initRabiesPopup();
     });
     /* ================================================================
  CONFIG — update this URL to wherever you deploy the backend
@@ -3169,63 +3111,6 @@ increaseBtn.addEventListener("click", () => {
     </div>
   </div>
 
-  <!-- MISSION RABIES POPUP -->
-  <div id="rabies-popup" role="dialog" aria-labelledby="rabies-popup-title"
-    class="fixed bottom-6 left-4 md:left-6 w-[19rem] md:w-80 bg-white rounded-2xl shadow-2xl border border-gray-200 z-[200] hidden translate-y-10 opacity-0 transition-all duration-500 overflow-hidden">
-    <!-- Highlight header -->
-    <div
-      class="bg-gradient-to-r from-brand-cyan to-[#1B9CB8] text-white text-xs font-bold px-4 py-2 tracking-wide flex items-center justify-between gap-2">
-      <span class="flex items-center gap-2">
-        <span class="animate-pulse">●</span>
-        FREE VACCINATION DRIVE
-      </span>
-      <button onclick="closeRabiesPopup()" class="p-1 -mr-1 rounded-full hover:bg-white/20 transition"
-        aria-label="Close Mission Rabies Popup">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-    </div>
-
-    <!-- Content -->
-    <div class="p-4">
-      <div class="flex items-start gap-3 mb-3">
-        <div class="shrink-0 w-11 h-11 rounded-xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center">
-          <i data-lucide="syringe" class="w-6 h-6"></i>
-        </div>
-        <div>
-          <h3 id="rabies-popup-title" class="font-bold text-lg leading-tight text-gray-900">
-            Mission Rabies
-          </h3>
-          <p class="text-sm text-gray-500">Bhopal · Anti-Rabies Drive</p>
-        </div>
-      </div>
-
-      <p class="text-sm text-gray-600 mb-3">
-        Register your community dog for a <span class="font-semibold text-gray-900">100% free</span> anti-rabies shot
-        and help us build a rabies-free Bhopal.
-      </p>
-
-      <div class="flex flex-wrap gap-2 mb-4">
-        <span class="text-[11px] font-semibold bg-brand-yellow/60 text-brand-dark px-2 py-0.5 rounded-full">
-          1,100+ dogs vaccinated in 2025
-        </span>
-        <span class="text-[11px] font-semibold bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
-          Takes under a minute
-        </span>
-      </div>
-
-      <!-- Buttons -->
-      <a href="https://missionrabies.awhbharat.org/" target="_blank" rel="noopener noreferrer"
-        class="flex items-center justify-center gap-2 w-full text-center bg-brand-cyan text-white py-2 rounded-lg font-bold hover:scale-105 transition">
-        Register My Community Dog
-        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-      </a>
-
-      <button onclick="closeRabiesPopup()"
-        class="w-full mt-2 py-1.5 text-xs text-gray-500 hover:text-gray-700 transition">
-        Maybe later
-      </button>
-    </div>
-  </div>
 </body>
 
 </html>
