@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Paltu | Animal Adoption & Caretaking — Animals With Humanity</title>
+  <meta name="description"
+    content="Paltu is AWH's adoption wing — adopt rescued Indie dogs & cats, find adoption camps in Bhopal, learn the adoption process, or virtually adopt an animal." />
+  <link rel="canonical" href="https://awhbharat.org/paltu.html" />
+  <link rel="icon" href="assets/images/logo.png" type="image/png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Paltu | Animals With Humanity" />
+  <meta property="og:description"
+    content="Adopt, don't shop. Find your Paltu — a rescued Indie dog or cat looking for a home in Bhopal." />
+  <meta property="og:image" content="assets/images/paltu-thumb.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: 'Outfit', sans-serif;
+      --font-hindi: 'Noto Sans Devanagari', sans-serif;
+      --color-brand-cyan: #33CBE5;
+      --color-brand-yellow: #FEF600;
+      --color-brand-dark: #1F2937;
+      --color-clay: #B5541E;
+      --color-terracotta: #E07A3F;
+      --color-peach-tint: #FBE8D6;
+      --color-warm-cream: #FFFAF3;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: var(--color-terracotta); border-radius: 4px; }
+
+    body { background: var(--color-warm-cream); }
+
+    /* ---- organic blob photo frame ---- */
+    .blob {
+      border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+      overflow: hidden;
+    }
+
+    /* ---- pet passport card ---- */
+    .passport {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .passport .photo-wrap {
+      position: relative;
+      margin: 14px 14px 0 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      transform: rotate(-1.2deg);
+    }
+    .passport:nth-child(even) .photo-wrap { transform: rotate(1.2deg); }
+    .tag-chip {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--color-peach-tint); color: var(--color-clay);
+    }
+
+    /* ---- calendar date badge ---- */
+    .date-badge {
+      width: 56px; flex-shrink: 0; text-align: center;
+      border: 1px solid rgba(0,0,0,.08); border-radius: 10px; overflow: hidden;
+    }
+    .date-badge .month {
+      background: var(--color-clay); color: #fff; font-size: 10px; font-weight: 800;
+      letter-spacing: .04em; padding: 4px 0; text-transform: uppercase;
+    }
+    .date-badge .day { padding: 6px 0; font-weight: 800; font-size: 18px; color: var(--color-clay); background: #fff; }
+
+    /* ---- process connector line ---- */
+    .process-line {
+      position: absolute; top: 27px; left: 8%; right: 8%; height: 2px;
+      background: repeating-linear-gradient(to right, var(--color-terracotta) 0 8px, transparent 8px 14px);
+    }
+
+    .pull-quote { font-size: 1.4rem; line-height: 1.5; color: var(--color-clay); }
+    .pull-quote span.mark { font-size: 3rem; line-height: 0; vertical-align: -0.6rem; color: var(--color-terracotta); font-weight: 800; }
+
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: #FFFAF3;
+      color: #B5541E;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+    #page-loader.is-done { opacity: 0; visibility: hidden; }
+    .boot-card { text-align: center; max-width: 24rem; }
+    .boot-paws { display: flex; justify-content: center; gap: .55rem; margin-bottom: 1.25rem; }
+    .boot-paws span {
+      width: .72rem; height: .72rem; border-radius: 999px; background: #E07A3F;
+      animation: boot-bounce 1.1s ease-in-out infinite;
+    }
+    .boot-paws span:nth-child(2) { animation-delay: .15s; }
+    .boot-paws span:nth-child(3) { animation-delay: .3s; }
+    @keyframes boot-bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: .4; }
+      40% { transform: translateY(-10px); opacity: 1; }
+    }
+    .boot-title { font-weight: 800; font-size: 1.45rem; letter-spacing: -0.02em; }
+    .boot-note { margin-top: .65rem; font-size: .98rem; line-height: 1.55; color: #8a5a3a; }
+  </style>
+</head>
+
+<body class="text-gray-800 antialiased flex flex-col min-h-screen font-sans overflow-x-hidden w-full relative">
+
+  <div id="page-loader" role="status" aria-live="polite">
+    <div class="boot-card">
+      <div class="boot-paws" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="boot-title">Finding animals looking for a home</p>
+      <p class="boot-note">Just a moment.</p>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/7067322053" target="_blank" rel="noopener noreferrer"
+    class="fixed bottom-6 right-4 md:right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:bg-[#128C7E] hover:scale-110 transition-all duration-300 flex items-center justify-center"
+    aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp text-3xl"></i>
+  </a>
+
+  <!-- NAVIGATION -->
+  <nav class="fixed top-0 w-full z-50 bg-warm-cream/90 backdrop-blur-md border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="h-10 w-10 overflow-hidden">
+            <img src="assets/images/logo.png" alt="AWH Icon" class="w-full h-full object-contain" />
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-extrabold text-gray-900 leading-none">Animals With Humanity</span>
+            <span class="text-[10px] font-bold text-brand-cyan uppercase tracking-widest mt-0.5">Bhopal</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex space-x-8 items-center">
+          <a href="index.html" class="font-semibold text-gray-600 hover:text-clay transition">Home</a>
+          <a href="index.html#wings" class="font-semibold text-gray-600 hover:text-clay transition">Our Wings</a>
+          <a href="kaaya.html" class="font-semibold text-gray-600 hover:text-clay transition">Kaaya</a>
+          <a href="#adopt" class="font-semibold text-gray-600 hover:text-clay transition">Adopt</a>
+          <a href="#register" class="font-semibold text-gray-600 hover:text-clay transition">Register</a>
+          <a href="#virtual-adopt" class="font-semibold text-gray-600 hover:text-clay transition">Virtual Adoption</a>
+          <a href="donate.html"
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-yellow text-brand-dark font-bold rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+            <i data-lucide="heart" class="w-4 h-4 text-red-600 fill-current"></i>
+            Support Us
+          </a>
+        </div>
+
+        <div class="md:hidden flex items-center">
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 text-gray-600 hover:bg-black/5 rounded-lg">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-warm-cream border-b border-black/5 shadow-lg">
+      <div class="flex flex-col p-4 space-y-3">
+        <a href="index.html" class="px-4 py-3 text-gray-700 font-semibold hover:bg-terracotta/10 hover:text-clay rounded-lg transition">Home</a>
+        <a href="index.html#wings" class="px-4 py-3 text-gray-700 font-semibold hover:bg-terracotta/10 hover:text-clay rounded-lg transition">Our Wings</a>
+        <a href="kaaya.html" class="px-4 py-3 text-gray-700 font-semibold hover:bg-terracotta/10 hover:text-clay rounded-lg transition">Kaaya</a>
+        <a href="#adopt" class="px-4 py-3 text-gray-700 font-semibold hover:bg-terracotta/10 hover:text-clay rounded-lg transition">Adopt</a>
+        <a href="#register" class="px-4 py-3 text-gray-700 font-semibold hover:bg-terracotta/10 hover:text-clay rounded-lg transition">Register</a>
+        <a href="#virtual-adopt" class="px-4 py-3 text-gray-700 font-semibold hover:bg-terracotta/10 hover:text-clay rounded-lg transition">Virtual Adoption</a>
+        <a href="donate.html" class="block w-full text-center mt-2 px-4 py-3 bg-brand-yellow text-brand-dark font-bold rounded-lg shadow-sm">Donate</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="relative pt-32 pb-16 md:pt-40 md:pb-24 bg-peach-tint/60 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
+      <div data-aos="none">
+        <img src="assets/images/paltu-logo.png" alt="Paltu Logo" class="h-16 w-auto mb-6" />
+        <p class="font-hindi text-terracotta text-lg mb-2">प्यार से पालो</p>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-5">
+          Every good home<br class="hidden md:block"> starts with a "yes."
+        </h1>
+        <p class="text-gray-600 text-lg leading-relaxed max-w-md">
+          Paltu finds homes for rescued Indie dogs and cats, and supports the caregivers
+          who look after community animals every single day.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a href="#adopt" class="px-6 py-3 bg-clay text-white rounded-xl font-bold hover:bg-[#943f14] transition">See animals for adoption</a>
+          <a href="#virtual-adopt" class="px-6 py-3 bg-white border-2 border-clay/20 text-clay rounded-xl font-bold hover:bg-peach-tint transition">Virtually adopt instead</a>
+        </div>
+      </div>
+      <div class="relative h-72 md:h-96">
+        <div class="blob absolute inset-0 shadow-2xl">
+          <img src="assets/images/paltu-thumb.jpg" alt="Rescued animals of Paltu" class="w-full h-full object-cover" />
+        </div>
+        <div class="absolute -bottom-4 -left-4 md:-left-8 bg-white rounded-2xl shadow-lg px-5 py-3 border border-black/5">
+          <p class="text-2xl font-extrabold text-clay leading-none" id="adopt-count">–</p>
+          <p id="adopt-count-label" class="text-xs text-gray-500 font-semibold">waiting for a home</p>
+          <p id="adopted-note" class="text-xs text-gray-400 mt-1"></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ADOPT DON'T SHOP — PULL QUOTE -->
+    <section class="py-14 bg-warm-cream border-b border-black/5">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="pull-quote"><span class="mark">“</span>Every animal bought from a breeder or pet shop leaves one
+          more shelter animal waiting. Indie dogs and cats are just as loyal, hardy, and loving —
+          they only need someone to say yes.<span class="mark">”</span></p>
+      </div>
+    </section>
+
+    <!-- AVAILABLE FOR ADOPTION -->
+    <section id="adopt" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-2">Meet your future Paltu</h2>
+            <p class="text-gray-600">Rescued, vaccinated, and looking for a home.</p>
+          </div>
+        </div>
+        <div id="adopt-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        <p class="text-center text-sm text-gray-500 mt-10">
+          Want to foster, bring animals to a camp, or adopt?
+          <a href="#register" class="font-semibold text-clay hover:underline">Register here</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ADOPTION CAMPS -->
+    <section class="py-16 bg-peach-tint/40 border-y border-terracotta/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-2 text-center">Adoption camps in Bhopal</h2>
+        <p class="text-gray-600 text-center mb-10">Meet adoptable animals in person at these camps and drives.</p>
+        <div id="camps-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ADOPTION PROCESS -->
+    <section class="py-20 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-2 text-center">The adoption process</h2>
+        <p class="text-gray-600 text-center mb-14">Simple and honest, built around what's best for the animal.</p>
+        <div class="relative">
+          <div class="process-line hidden md:block"></div>
+          <div class="grid md:grid-cols-5 gap-8 md:gap-4 relative">
+            <div class="text-center">
+              <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-clay text-white font-extrabold flex items-center justify-center text-xl relative z-10">1</div>
+              <h3 class="font-bold text-gray-900 mb-1">Enquire</h3>
+              <p class="text-sm text-gray-500">Message us on WhatsApp about the animal you like.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-clay text-white font-extrabold flex items-center justify-center text-xl relative z-10">2</div>
+              <h3 class="font-bold text-gray-900 mb-1">Short form</h3>
+              <p class="text-sm text-gray-500">Tell us a little about your home and routine.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-clay text-white font-extrabold flex items-center justify-center text-xl relative z-10">3</div>
+              <h3 class="font-bold text-gray-900 mb-1">Meet & greet</h3>
+              <p class="text-sm text-gray-500">Spend time together and see if it feels right.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-clay text-white font-extrabold flex items-center justify-center text-xl relative z-10">4</div>
+              <h3 class="font-bold text-gray-900 mb-1">Home check</h3>
+              <p class="text-sm text-gray-500">A quick, friendly visit to confirm the space is ready.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-clay text-white font-extrabold flex items-center justify-center text-xl relative z-10">5</div>
+              <h3 class="font-bold text-gray-900 mb-1">Welcome home</h3>
+              <p class="text-sm text-gray-500">Take your Paltu home, with our support after too.</p>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-sm text-gray-500 mt-14">
+          The whole process usually takes just a few days — we keep it simple so no animal waits longer than it has to.
+        </p>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="register" class="py-20 bg-warm-cream border-t border-black/5">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-2 text-center">Register with Paltu</h2>
+        <p class="text-gray-600 text-center mb-8">Choose the form that fits you. Fields marked with <span class="text-clay font-bold">*</span> are required.</p>
+
+        <div class="grid sm:grid-cols-3 gap-3 mb-8" role="tablist">
+          <button type="button" class="form-tab px-4 py-3 rounded-xl font-bold text-sm bg-clay text-white" data-form="foster">Foster</button>
+          <button type="button" class="form-tab px-4 py-3 rounded-xl font-bold text-sm bg-white text-clay border border-clay/20" data-form="camp">Adoption camp</button>
+          <button type="button" class="form-tab px-4 py-3 rounded-xl font-bold text-sm bg-white text-clay border border-clay/20" data-form="adopt">I want to adopt</button>
+        </div>
+
+        <form id="form-foster" class="bg-white rounded-2xl border border-black/5 shadow-sm p-6 md:p-8 space-y-5" novalidate>
+          <div>
+            <h3 class="text-xl font-extrabold text-gray-900">Register as a Foster Buddy</h3>
+            <p class="text-sm text-gray-600 mt-1">Tell us if you can look after a dog or cat for a short time. We'll call you after we read this.</p>
+          </div>
+          <label class="block text-sm font-semibold text-gray-800">Name <span class="text-clay">*</span>
+            <input name="name" required maxlength="80" autocomplete="name" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Contact number <span class="text-clay">*</span>
+            <input name="phone" required inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">WhatsApp number <span class="text-clay">*</span>
+            <input name="whatsapp" required inputmode="numeric" maxlength="10" placeholder="10-digit WhatsApp number" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Address <span class="text-clay">*</span>
+            <textarea name="address" required maxlength="300" rows="3" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay"></textarea>
+          </label>
+          <fieldset>
+            <legend class="text-sm font-semibold text-gray-800">You can foster <span class="text-clay">*</span></legend>
+            <div class="mt-2 flex flex-wrap gap-4 text-sm font-normal">
+              <label class="inline-flex items-center gap-2"><input type="checkbox" name="canFoster" value="Dogs" /> Dogs</label>
+              <label class="inline-flex items-center gap-2"><input type="checkbox" name="canFoster" value="Cats" /> Cats</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="text-sm font-semibold text-gray-800">Do you have any previous experience of fostering? <span class="text-clay">*</span></legend>
+            <div class="mt-2 flex gap-4 text-sm font-normal">
+              <label class="inline-flex items-center gap-2"><input type="radio" name="experience" value="Yes" required /> Yes</label>
+              <label class="inline-flex items-center gap-2"><input type="radio" name="experience" value="No" /> No</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="text-sm font-semibold text-gray-800">For how long can you foster? <span class="text-clay">*</span></legend>
+            <div class="mt-2 grid sm:grid-cols-2 gap-2 text-sm font-normal">
+              <label class="inline-flex items-center gap-2"><input type="radio" name="duration" value="1-2 days" required /> 1–2 days</label>
+              <label class="inline-flex items-center gap-2"><input type="radio" name="duration" value="3-5 days" /> 3–5 days</label>
+              <label class="inline-flex items-center gap-2"><input type="radio" name="duration" value="One week" /> One week</label>
+              <label class="inline-flex items-center gap-2"><input type="radio" name="duration" value="More than a week" /> More than a week</label>
+            </div>
+          </fieldset>
+          <p class="form-error text-sm text-red-600 hidden"></p>
+          <p class="form-success text-sm text-green-700 hidden"></p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-clay text-white font-bold hover:bg-[#943f14] transition">Submit foster registration</button>
+        </form>
+
+        <form id="form-camp" class="hidden bg-white rounded-2xl border border-black/5 shadow-sm p-6 md:p-8 space-y-5" novalidate>
+          <div>
+            <h3 class="text-xl font-extrabold text-gray-900">Register your puppies or kittens for an adoption camp</h3>
+            <p class="text-sm text-gray-600 mt-2">Help them get a chance to be adopted. You'll get a confirmation call after we verify these details.</p>
+          </div>
+          <div class="rounded-xl bg-peach-tint/70 border border-terracotta/15 p-4 text-sm text-gray-700 space-y-2">
+            <p class="font-bold text-gray-900">Please follow these guidelines</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><span class="font-semibold">Health:</span> Deworming is required, and vaccination is strongly preferred.</li>
+              <li><span class="font-semibold">Check:</span> Puppies and kittens should be free of ticks, fleas, and illness that could spread to others.</li>
+              <li><span class="font-semibold">Arrival:</span> Please reach the camp by 1:00 pm.</li>
+              <li><span class="font-semibold">Caretaker:</span> At least one caretaker must stay with them until they are taken back.</li>
+              <li><span class="font-semibold">Care kit:</span> Food, newspapers, tissues, and wipes are a real help. Volunteers will be there to manage the animals.</li>
+            </ul>
+            <p>These guidelines keep the animals well and the camp calm.</p>
+          </div>
+          <label class="block text-sm font-semibold text-gray-800">Email <span class="text-clay">*</span>
+            <input name="email" type="email" required maxlength="120" autocomplete="email" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Caretaker's name <span class="text-clay">*</span>
+            <input name="name" required maxlength="80" autocomplete="name" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Contact number <span class="text-clay">*</span>
+            <input name="phone" required inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">WhatsApp number <span class="text-clay">*</span>
+            <input name="whatsapp" required inputmode="numeric" maxlength="10" placeholder="10-digit WhatsApp number" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Aadhaar card, driving licence, or voter ID of the caretaker <span class="text-clay">*</span>
+            <input name="idDocument" type="file" required accept="image/jpeg,image/png,image/webp,application/pdf" class="mt-1 block w-full text-sm font-normal" />
+            <span class="block mt-1 text-xs font-normal text-gray-500">One photo or PDF, up to 10 MB.</span>
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Number of puppies or kittens you will bring <span class="text-clay">*</span>
+            <input name="animalCount" type="number" required min="1" max="30" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <fieldset>
+            <legend class="text-sm font-semibold text-gray-800">Who are you bringing? <span class="text-clay">*</span></legend>
+            <div class="mt-2 flex flex-wrap gap-4 text-sm font-normal">
+              <label class="inline-flex items-center gap-2"><input type="radio" name="species" value="Puppies" required /> Puppies</label>
+              <label class="inline-flex items-center gap-2"><input type="radio" name="species" value="Kittens" /> Kittens</label>
+              <label class="inline-flex items-center gap-2"><input type="radio" name="species" value="Puppies and kittens" /> Both</label>
+            </div>
+          </fieldset>
+          <label class="block text-sm font-semibold text-gray-800">Approximate age <span class="text-clay">*</span>
+            <select name="age" required class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay bg-white">
+              <option value="">Choose one</option>
+              <option>Under 2 months</option>
+              <option>2–6 months</option>
+              <option>Over 6 months</option>
+              <option>Mixed ages</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend class="text-sm font-semibold text-gray-800">Are they dewormed? <span class="text-clay">*</span></legend>
+            <div class="mt-2 flex gap-4 text-sm font-normal">
+              <label class="inline-flex items-center gap-2"><input type="radio" name="dewormed" value="Yes" required /> Yes</label>
+              <label class="inline-flex items-center gap-2"><input type="radio" name="dewormed" value="No" /> No</label>
+            </div>
+          </fieldset>
+          <label class="block text-sm font-semibold text-gray-800">Are they vaccinated? If yes, which vaccines have been given? <span class="text-clay">*</span>
+            <textarea name="vaccination" required maxlength="500" rows="3" placeholder="For example: puppy DP, anti-rabies. If none yet, write Not yet." class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay"></textarea>
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Any queries? <span class="text-clay">*</span>
+            <textarea name="queries" required maxlength="500" rows="3" placeholder="Write your question, or None." class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay"></textarea>
+          </label>
+          <label class="flex items-start gap-2 text-sm text-gray-700">
+            <input type="checkbox" name="guidelines" required class="mt-1" />
+            <span>I have read the guidelines. A caretaker will stay with the animals, and they will be dewormed before the camp.</span>
+          </label>
+          <p class="form-error text-sm text-red-600 hidden"></p>
+          <p class="form-success text-sm text-green-700 hidden"></p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-clay text-white font-bold hover:bg-[#943f14] transition">Submit camp registration</button>
+        </form>
+
+        <form id="form-adopt" class="hidden bg-white rounded-2xl border border-black/5 shadow-sm p-6 md:p-8 space-y-5" novalidate>
+          <div>
+            <h3 class="text-xl font-extrabold text-gray-900">Register to adopt</h3>
+            <p class="text-sm text-gray-600 mt-1">Tell us about you and the kind of animal you hope to welcome. We'll get in touch to talk it through.</p>
+          </div>
+          <label class="block text-sm font-semibold text-gray-800">Name <span class="text-clay">*</span>
+            <input name="name" required maxlength="80" autocomplete="name" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Email <span class="text-clay">*</span>
+            <input name="email" type="email" required maxlength="120" autocomplete="email" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Contact number <span class="text-clay">*</span>
+            <input name="phone" required inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">WhatsApp number <span class="text-clay">*</span>
+            <input name="whatsapp" required inputmode="numeric" maxlength="10" placeholder="10-digit WhatsApp number" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <fieldset>
+            <legend class="text-sm font-semibold text-gray-800">I would like to adopt <span class="text-clay">*</span></legend>
+            <div class="mt-2 flex flex-wrap gap-4 text-sm font-normal">
+              <label class="inline-flex items-center gap-2"><input type="radio" name="lookingFor" value="A dog" required /> A dog</label>
+              <label class="inline-flex items-center gap-2"><input type="radio" name="lookingFor" value="A cat" /> A cat</label>
+              <label class="inline-flex items-center gap-2"><input type="radio" name="lookingFor" value="Either a dog or a cat" /> Either</label>
+            </div>
+          </fieldset>
+          <label class="block text-sm font-semibold text-gray-800">About your home <span class="text-clay">*</span>
+            <textarea name="home" required maxlength="400" rows="3" placeholder="For example: a flat with a balcony, family of three, someone is home during the day." class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay"></textarea>
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Do you already have pets at home? <span class="text-clay">*</span>
+            <input name="otherPets" required maxlength="160" placeholder="For example: one indie dog, or none" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Why do you want to adopt? <span class="text-clay">*</span>
+            <textarea name="why" required maxlength="500" rows="3" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay"></textarea>
+          </label>
+          <label class="block text-sm font-semibold text-gray-800">Anything else we should know?
+            <textarea name="queries" maxlength="500" rows="3" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay"></textarea>
+          </label>
+          <p class="form-error text-sm text-red-600 hidden"></p>
+          <p class="form-success text-sm text-green-700 hidden"></p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-clay text-white font-bold hover:bg-[#943f14] transition">Submit adoption registration</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIRTUAL ADOPTION -->
+    <section id="virtual-adopt" class="py-20 bg-clay text-white relative overflow-hidden">
+      <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-terracotta/30 blur-3xl"></div>
+      <div class="absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-white/10 blur-3xl"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <p class="font-hindi text-white/70 text-lg mb-2">दूर से भी अपना लो</p>
+          <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Can't bring one home? Virtually adopt instead.</h2>
+          <p class="text-white/80 text-lg max-w-2xl mx-auto leading-relaxed">
+            Sponsor a rescued animal's food, medicine, and care every month — without bringing them home.
+            You'll still change one life completely.
+          </p>
+        </div>
+
+        <div id="virtual-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"></div>
+
+        <div class="bg-white/10 border border-white/20 rounded-2xl p-6 max-w-2xl mx-auto text-center backdrop-blur-sm">
+          <p class="text-sm text-white/85 mb-4">
+            Every virtual adopter gets monthly photo/video updates on their animal, a sponsorship
+            certificate, and an email receipt — 80G tax exemption available.
+          </p>
+          <a href="donate.html?panel=patron"
+            class="inline-flex items-center justify-center gap-2 bg-brand-yellow text-brand-dark font-bold py-3 px-8 rounded-xl hover:brightness-95 active:scale-[0.98] transition-all text-sm">
+            <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+            Start a monthly virtual adoption
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-warm-cream text-gray-800 pt-12 pb-8 border-t-8 border-brand-yellow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="assets/images/logo.png" alt="AWH Logo" class="w-10 h-10 object-contain" />
+          <span class="font-extrabold text-gray-900">Animals With Humanity</span>
+        </a>
+        <div class="flex gap-4">
+          <a href="https://www.instagram.com/paltubyawh?igsh=MXg1c3M2dDhxN25tNg==" target="_blank" rel="noopener noreferrer" aria-label="Paltu Instagram"
+            class="p-2 bg-white border border-gray-200 rounded-full hover:bg-clay hover:text-white hover:border-clay transition text-gray-600 shadow-sm">
+            <i class="fab fa-instagram w-5 h-5"></i>
+          </a>
+          <a href="https://wa.me/7067322053" target="_blank" aria-label="WhatsApp"
+            class="p-2 bg-white border border-gray-200 rounded-full hover:bg-green-500 hover:text-white hover:border-green-500 transition text-gray-600 shadow-sm">
+            <i class="fab fa-whatsapp w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+      <p class="text-center text-xs text-gray-400">&copy; 2025 Animals With Humanity. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const btn = document.getElementById("mobile-menu-btn");
+    const menu = document.getElementById("mobile-menu");
+    if (btn && menu) {
+      btn.addEventListener("click", () => menu.classList.toggle("hidden"));
+      menu.querySelectorAll("a").forEach((l) => l.addEventListener("click", () => menu.classList.add("hidden")));
+    }
+
+    const API_BASE = location.hostname === "localhost" || location.hostname === "127.0.0.1"
+      ? "http://localhost:3001"
+      : "https://awh-autopay.onrender.com";
+    const pageLoaderStarted = Date.now();
+
+    function isStartupStatus(status) {
+      return status === 500 || status === 502 || status === 503 || status === 504;
+    }
+
+    async function fetchUntilReady(url) {
+      const maxAttempts = 8;
+      const retryDelayMs = 4000;
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+          const res = await fetch(url);
+          if (isStartupStatus(res.status) && attempt < maxAttempts) {
+            await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+            continue;
+          }
+          return res;
+        } catch (err) {
+          if (attempt < maxAttempts) {
+            await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    function hidePageLoader() {
+      const el = document.getElementById("page-loader");
+      if (!el) return;
+      const wait = Math.max(0, 700 - (Date.now() - pageLoaderStarted));
+      setTimeout(() => {
+        el.classList.add("is-done");
+        setTimeout(() => el.remove(), 520);
+      }, wait);
+    }
+
+    const PALTU_FORMS_URL = "https://script.google.com/macros/s/AKfycbxerud8bj489nJrgy64CiZyoIB0nX56k1_yZ-VHBqxiAMY4Y81uwIFacrF_BeYNM7zY/exec";
+
+    let adoptableAnimals = [];
+    let adoptionCamps = [];
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ============================================================
+       VIRTUAL ADOPTION PLANS
+       ============================================================ */
+    let virtualPlans = [];
+
+    function waLink(name) {
+      const msg = encodeURIComponent(`Hi AWH, I'd like to enquire about adopting ${name}.`);
+      return `https://wa.me/7067322053?text=${msg}`;
+    }
+
+    function adoptCard(a) {
+      const tags = [
+        a.vaccinated ? `<span class="tag-chip">Vaccinated</span>` : "",
+        a.sterilized ? `<span class="tag-chip">Neutered / spayed</span>` : "",
+      ].filter(Boolean).join("");
+      const notes = a.notes
+        ? `<p class="text-sm text-gray-500 mb-4">${escapeHtml(a.notes)}</p>`
+        : "";
+      return `
+        <div class="passport">
+          <div class="photo-wrap h-52 bg-peach-tint">
+            <img src="${escapeHtml(a.image)}" alt="${escapeHtml(a.name)}" class="w-full h-full object-cover"
+              onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center text-terracotta/40\\'><i data-lucide=\\'dog\\' class=\\'w-10 h-10\\'></i></div>'">
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-lg text-gray-900">${escapeHtml(a.name)}</h3>
+              <span class="tag-chip">${escapeHtml(a.species)}</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-1">${escapeHtml(a.age)} · ${escapeHtml(a.gender)}</p>
+            <p class="text-sm text-gray-600 mb-3">${escapeHtml(a.temperament)}</p>
+            ${tags ? `<div class="flex flex-wrap gap-2 mb-3">${tags}</div>` : ""}
+            ${notes}
+            <a href="${waLink(a.name)}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center gap-2 bg-clay text-white font-semibold text-sm py-2.5 rounded-lg hover:bg-[#943f14] transition">
+              <i class="fab fa-whatsapp"></i> Enquire to adopt
+            </a>
+          </div>
+        </div>`;
+    }
+
+    function campRow(c) {
+      const safeLink = /^https?:\/\//i.test(c.link || "") ? c.link : "";
+      const action = safeLink
+        ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="inline-block px-5 py-2.5 rounded-lg font-semibold text-sm text-white bg-clay hover:bg-[#943f14] transition whitespace-nowrap">More details</a>`
+        : `<span class="inline-block px-5 py-2.5 rounded-lg font-semibold text-sm bg-gray-100 text-gray-400 cursor-not-allowed whitespace-nowrap">Details soon</span>`;
+      const photo = c.image
+        ? `<img src="${escapeHtml(c.image)}" alt="" class="w-16 h-16 rounded-xl object-cover border border-black/5 shrink-0">`
+        : "";
+      return `
+        <div class="bg-white rounded-2xl border border-black/5 shadow-sm p-5 flex items-center gap-5 flex-wrap md:flex-nowrap">
+          <div class="date-badge">
+            <div class="month">${escapeHtml(c.month)}</div>
+            <div class="day">${escapeHtml(c.day)}</div>
+          </div>
+          ${photo}
+          <div class="flex-1 min-w-[200px]">
+            <p class="text-xs font-bold text-clay uppercase tracking-wide mb-0.5">${escapeHtml(c.organizer)}</p>
+            <h3 class="font-bold text-gray-900">${escapeHtml(c.title)}</h3>
+            <p class="text-sm text-gray-500">${escapeHtml(c.description)}</p>
+            <p class="text-xs text-gray-400 mt-1">📍 ${escapeHtml(c.location)}</p>
+          </div>
+          ${action}
+        </div>`;
+    }
+
+    function virtualCard(v, i) {
+      const shades = ["bg-white/95 text-gray-900", "bg-terracotta text-white", "bg-[#943f14] text-white"];
+      const shade = shades[i % shades.length];
+      const linkColor = i === 0 ? "text-clay" : "text-white underline decoration-white/50";
+      return `
+        <div class="${shade} rounded-2xl p-6 flex flex-col shadow-lg">
+          <div class="text-3xl mb-3">${escapeHtml(v.emoji || "🐾")}</div>
+          <h3 class="font-bold text-lg mb-1">${escapeHtml(v.name)}</h3>
+          <p class="text-sm mb-6 flex-1 opacity-90">${escapeHtml(v.description)}</p>
+          <div class="flex items-baseline justify-between pt-3 border-t border-current/15">
+            <span class="text-xl font-extrabold">${escapeHtml(v.amount)}</span>
+            <a href="${escapeHtml(v.link || "donate.html?panel=patron")}" class="text-sm font-bold ${linkColor} hover:opacity-80">Sponsor</a>
+          </div>
+        </div>`;
+    }
+
+    function comingSoonCard(title, text, extraClass) {
+      return `
+        <div class="${extraClass || ""} rounded-2xl border border-dashed border-clay/30 bg-peach-tint/40 px-6 py-10 text-center">
+          <p class="font-extrabold text-gray-900 text-lg">${escapeHtml(title)}</p>
+          <p class="text-sm text-gray-600 mt-2">${escapeHtml(text)}</p>
+        </div>`;
+    }
+
+    function renderAll() {
+      const grid = document.getElementById("adopt-grid");
+      const count = document.getElementById("adopt-count");
+      if (adoptableAnimals.length) {
+        grid.innerHTML = adoptableAnimals.map(adoptCard).join("");
+        count.textContent = String(adoptableAnimals.length);
+        document.getElementById("adopt-count-label").textContent = "waiting for a home";
+      } else {
+        grid.innerHTML = comingSoonCard(
+          "Coming soon",
+          "Animals looking for a home will be listed here soon.",
+          "sm:col-span-2 lg:col-span-3"
+        );
+        count.textContent = "Soon";
+        document.getElementById("adopt-count-label").textContent = "new friends will be listed here";
+      }
+      const camps = document.getElementById("camps-list");
+      camps.innerHTML = adoptionCamps.length
+        ? adoptionCamps.map(campRow).join("")
+        : comingSoonCard("Coming soon", "Adoption camps will be announced here soon.");
+      const virtualGrid = document.getElementById("virtual-grid");
+      virtualGrid.innerHTML = virtualPlans.length
+        ? virtualPlans.map(virtualCard).join("")
+        : comingSoonCard("Coming soon", "Virtual adoption plans will be listed here soon.", "sm:col-span-2 lg:col-span-3 text-gray-900");
+      lucide.createIcons();
+    }
+
+    async function loadPaltuListings() {
+      try {
+        const [animalsRes, campsRes, virtualRes] = await Promise.all([
+          fetchUntilReady(`${API_BASE}/paltu/animals`),
+          fetchUntilReady(`${API_BASE}/paltu/camps`),
+          fetchUntilReady(`${API_BASE}/catalog/virtual-adoption`),
+        ]);
+        const animalsData = await animalsRes.json();
+        const campsData = await campsRes.json();
+        const virtualData = await virtualRes.json();
+        if (animalsRes.ok && animalsData.success && Array.isArray(animalsData.animals)) {
+          adoptableAnimals = animalsData.animals;
+          const adoptedNote = document.getElementById("adopted-note");
+          if (adoptedNote && typeof animalsData.adoptedCount === "number" && animalsData.adoptedCount > 0) {
+            adoptedNote.textContent = `${animalsData.adoptedCount} already adopted`;
+          }
+        }
+        if (virtualRes.ok && virtualData.success && Array.isArray(virtualData.plans)) {
+          virtualPlans = virtualData.plans;
+        }
+        if (campsRes.ok && campsData.success && Array.isArray(campsData.camps)) {
+          adoptionCamps = campsData.camps;
+        }
+        renderAll();
+      } catch (_err) {
+        adoptableAnimals = [];
+        adoptionCamps = [];
+        virtualPlans = [];
+        renderAll();
+      } finally {
+        hidePageLoader();
+      }
+    }
+
+    function showFormMessage(form, kind, text) {
+      const error = form.querySelector(".form-error");
+      const success = form.querySelector(".form-success");
+      error.textContent = kind === "error" ? text : "";
+      success.textContent = kind === "success" ? text : "";
+      error.classList.toggle("hidden", kind !== "error");
+      success.classList.toggle("hidden", kind !== "success");
+    }
+
+    function phoneOk(value) {
+      return /^[6-9]\d{9}$/.test(String(value || "").replace(/\s/g, ""));
+    }
+
+    function readFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const raw = String(reader.result || "");
+          resolve({
+            name: file.name,
+            mimeType: file.type,
+            data: raw.split(",")[1] || "",
+          });
+        };
+        reader.onerror = () => reject(new Error("Please choose the ID file again."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitPaltuForm(form, payload, successText) {
+      if (!PALTU_FORMS_URL) {
+        showFormMessage(form, "error", "We couldn't send this just now. Please message us on WhatsApp and we'll take your details.");
+        return;
+      }
+      const button = form.querySelector("button[type='submit']");
+      const previous = button.textContent;
+      button.disabled = true;
+      button.textContent = "Sending…";
+      showFormMessage(form, "error", "");
+      try {
+        await fetch(PALTU_FORMS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: new URLSearchParams({ payload: JSON.stringify(payload) }),
+        });
+        form.reset();
+        showFormMessage(form, "success", successText);
+      } catch (_err) {
+        showFormMessage(form, "error", "We couldn't send this just now. Please try again, or message us on WhatsApp.");
+      } finally {
+        button.disabled = false;
+        button.textContent = previous;
+      }
+    }
+
+    document.querySelectorAll(".form-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".form-tab").forEach((item) => {
+          const on = item === tab;
+          item.classList.toggle("bg-clay", on);
+          item.classList.toggle("text-white", on);
+          item.classList.toggle("bg-white", !on);
+          item.classList.toggle("text-clay", !on);
+          item.classList.toggle("border", !on);
+          item.classList.toggle("border-clay/20", !on);
+        });
+        ["foster", "camp", "adopt"].forEach((name) => {
+          document.getElementById(`form-${name}`).classList.toggle("hidden", name !== tab.dataset.form);
+        });
+      });
+    });
+
+    document.getElementById("form-foster").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      const canFoster = data.getAll("canFoster");
+      if (!String(data.get("name") || "").trim() || !String(data.get("address") || "").trim()) {
+        showFormMessage(form, "error", "Please fill in your name and address.");
+        return;
+      }
+      if (!phoneOk(data.get("phone")) || !phoneOk(data.get("whatsapp"))) {
+        showFormMessage(form, "error", "Please enter 10-digit mobile numbers.");
+        return;
+      }
+      if (!canFoster.length || !data.get("experience") || !data.get("duration")) {
+        showFormMessage(form, "error", "Please tell us who you can foster, your experience, and for how long.");
+        return;
+      }
+      await submitPaltuForm(form, {
+        formType: "foster",
+        name: String(data.get("name")).trim(),
+        phone: String(data.get("phone")).trim(),
+        whatsapp: String(data.get("whatsapp")).trim(),
+        address: String(data.get("address")).trim(),
+        canFoster: canFoster.join(", "),
+        experience: data.get("experience"),
+        duration: data.get("duration"),
+      }, "Thank you. We've received your foster registration and will be in touch.");
+    });
+
+    document.getElementById("form-camp").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      const file = data.get("idDocument");
+      const email = String(data.get("email") || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !String(data.get("name") || "").trim()) {
+        showFormMessage(form, "error", "Please add the caretaker's name and a valid email.");
+        return;
+      }
+      if (!phoneOk(data.get("phone")) || !phoneOk(data.get("whatsapp"))) {
+        showFormMessage(form, "error", "Please enter 10-digit mobile numbers.");
+        return;
+      }
+      if (!file || !file.size) {
+        showFormMessage(form, "error", "Please upload the caretaker's ID.");
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        showFormMessage(form, "error", "Please upload a file under 10 MB.");
+        return;
+      }
+      const allowed = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+      if (!allowed.includes(file.type)) {
+        showFormMessage(form, "error", "Please upload a JPG, PNG, WEBP, or PDF.");
+        return;
+      }
+      const count = Number(data.get("animalCount"));
+      if (!count || count < 1 || !data.get("species") || !data.get("age") || !data.get("dewormed")) {
+        showFormMessage(form, "error", "Please tell us how many animals, who they are, their age, and whether they are dewormed.");
+        return;
+      }
+      if (!String(data.get("vaccination") || "").trim() || !String(data.get("queries") || "").trim()) {
+        showFormMessage(form, "error", "Please add the vaccination details and any query. Write None if you have no query.");
+        return;
+      }
+      if (!data.get("guidelines")) {
+        showFormMessage(form, "error", "Please confirm that you have read the guidelines.");
+        return;
+      }
+      let idDocument;
+      try {
+        idDocument = await readFile(file);
+      } catch (err) {
+        showFormMessage(form, "error", err.message);
+        return;
+      }
+      await submitPaltuForm(form, {
+        formType: "camp",
+        email,
+        name: String(data.get("name")).trim(),
+        phone: String(data.get("phone")).trim(),
+        whatsapp: String(data.get("whatsapp")).trim(),
+        idDocument,
+        animalCount: String(count),
+        species: data.get("species"),
+        age: data.get("age"),
+        dewormed: data.get("dewormed"),
+        vaccination: String(data.get("vaccination")).trim(),
+        queries: String(data.get("queries")).trim(),
+      }, "Thank you. We've received this. You'll get a confirmation call after we verify the details.");
+    });
+
+    document.getElementById("form-adopt").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      const email = String(data.get("email") || "").trim();
+      if (!String(data.get("name") || "").trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFormMessage(form, "error", "Please add your name and a valid email.");
+        return;
+      }
+      if (!phoneOk(data.get("phone")) || !phoneOk(data.get("whatsapp"))) {
+        showFormMessage(form, "error", "Please enter 10-digit mobile numbers.");
+        return;
+      }
+      if (!data.get("lookingFor") || !String(data.get("home") || "").trim() || !String(data.get("otherPets") || "").trim() || !String(data.get("why") || "").trim()) {
+        showFormMessage(form, "error", "Please tell us who you'd like to adopt, about your home, any pets you already have, and why you want to adopt.");
+        return;
+      }
+      await submitPaltuForm(form, {
+        formType: "adopt",
+        name: String(data.get("name")).trim(),
+        email,
+        phone: String(data.get("phone")).trim(),
+        whatsapp: String(data.get("whatsapp")).trim(),
+        lookingFor: data.get("lookingFor"),
+        home: String(data.get("home")).trim(),
+        otherPets: String(data.get("otherPets")).trim(),
+        why: String(data.get("why")).trim(),
+        queries: String(data.get("queries") || "").trim(),
+      }, "Thank you. We've received your adoption registration and will be in touch.");
+    });
+
+    document.addEventListener("DOMContentLoaded", loadPaltuListings);
+  </script>
+</body>
+
+</html>

@@ -247,16 +247,17 @@
   <!-- NOTIFICATION BAR -->
   <div id="notification-bar"
         class="fixed top-0 inset-x-0 z-[60] bg-brand-yellow text-brand-dark px-3 sm:px-4 py-2 shadow-md">
-    <div class="max-w-7xl mx-auto flex items-start sm:items-center gap-2">
+    <div class="max-w-7xl mx-auto grid grid-cols-[2rem_minmax(0,1fr)_2rem] items-center gap-1">
+      <span aria-hidden="true"></span>
       <a href="https://pawse.awhbharat.org/" target="_blank" rel="noopener noreferrer"
-        class="flex-1 min-w-0 text-sm md:text-base font-semibold leading-snug hover:underline">
-        <span class="inline-flex items-center gap-2 align-middle">
+        class="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center text-sm md:text-base font-semibold leading-snug hover:underline">
+        <span class="inline-flex items-center gap-2">
           <span class="shrink-0 bg-white text-[10px] sm:text-xs px-2 py-0.5 rounded-full border border-brand-dark/20 uppercase tracking-wider">New</span>
           <span>🎉 <span class="font-extrabold">Pawse 2027 is coming.</span></span>
         </span>
-        <span class="block sm:inline font-medium opacity-80"> Check out the latest updates, relive our past experience, and explore how you can sponsor, book a stall, or volunteer for Pawse.</span>
+        <span class="font-medium opacity-80">Check out the latest updates for Pawse.</span>
       </a>
-      <button id="close-notification" class="shrink-0 p-1 hover:bg-black/10 rounded-full transition"
+      <button id="close-notification" class="justify-self-end p-1 hover:bg-black/10 rounded-full transition"
         aria-label="Close Notification">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
@@ -265,7 +266,7 @@
 
   <!-- NAVIGATION -->
   <nav
-    class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+    class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
         <a href="#" class="flex items-center gap-3 group" aria-label="Home">
@@ -1862,12 +1863,15 @@
         notificationBar.classList.remove("hidden");
 
         // Adjust nav position
+        const pageHeader = document.querySelector("header");
         const updateNavPosition = () => {
-          if (!notificationBar.classList.contains("hidden")) {
-            const barHeight = notificationBar.offsetHeight;
-            mainNav.style.top = `${barHeight}px`;
-          } else {
-            mainNav.style.top = "0";
+          const barOpen = !notificationBar.classList.contains("hidden");
+          const barHeight = barOpen ? notificationBar.offsetHeight : 0;
+          const navHeight = mainNav.offsetHeight || 80;
+          mainNav.style.top = `${barHeight}px`;
+          if (pageHeader) {
+            const room = window.innerWidth >= 1024 ? 160 : 128;
+            pageHeader.style.paddingTop = `${Math.max(room, barHeight + navHeight + 20)}px`;
           }
         };
 
