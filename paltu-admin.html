@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Paltu Admin | Animals With Humanity</title>
+  <link rel="icon" href="assets/images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: 'Outfit', sans-serif;
+      --color-clay: #B5541E;
+      --color-terracotta: #E07A3F;
+      --color-peach-tint: #FBE8D6;
+      --color-warm-cream: #FFFAF3;
+    }
+  </style>
+  <style>
+    body { font-family: Outfit, sans-serif; background: #FFFAF3; }
+    .card { background: #fff; border: 1px solid rgba(0,0,0,.06); border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    .field { width: 100%; border: 1.5px solid #ead9c8; border-radius: 14px; padding: 12px 14px; background: #fff; font: inherit; }
+    .field:focus { outline: none; border-color: #B5541E; box-shadow: 0 0 0 3px rgba(181,84,30,.12); }
+    .choice { border: 1.5px solid #ead9c8; border-radius: 14px; padding: 12px 16px; font-weight: 700; background: #fff; cursor: pointer; }
+    .choice.active { border-color: #B5541E; background: #FBE8D6; color: #B5541E; }
+    .drop { border: 2px dashed #d4b8a2; border-radius: 18px; background: #fffaf6; min-height: 180px; }
+    .drop.over { border-color: #B5541E; background: #FBE8D6; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+
+<body class="text-gray-800 min-h-screen">
+
+  <!-- LOGIN -->
+  <section id="login-screen" class="min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="card w-full max-w-md p-8">
+      <img src="assets/images/paltu-logo.png" alt="Paltu" class="h-12 w-auto mb-5" onerror="this.style.display='none'" />
+      <h1 class="text-2xl font-extrabold text-gray-900 mb-1">Paltu Admin</h1>
+      <p class="text-gray-500 mb-6">Add animals and adoption camps. What you save here appears on the Paltu page.</p>
+      <label class="block text-sm font-bold text-gray-700 mb-2" for="admin-password">Admin password</label>
+      <input id="admin-password" type="password" class="field mb-4" placeholder="Enter the password you were given" />
+      <p id="login-error" class="text-sm text-red-600 mb-3 hidden"></p>
+      <button id="login-btn" class="w-full bg-clay text-white font-bold py-3 rounded-xl hover:bg-[#943f14] transition">
+        Open admin
+      </button>
+      <p class="text-xs text-gray-400 mt-5 text-center">Keep this page private. Share the password only with Paltu volunteers.</p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="app-screen" class="hidden">
+    <header class="sticky top-0 z-20 bg-warm-cream/95 backdrop-blur border-b border-black/5">
+      <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wide text-clay">Paltu Admin</p>
+          <p class="font-extrabold text-gray-900">Add &amp; update listings</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="paltu.html" target="_blank" class="text-sm font-bold text-clay px-3 py-2 rounded-lg hover:bg-peach-tint">View website</a>
+          <button id="logout-btn" class="text-sm font-semibold text-gray-500 px-3 py-2 rounded-lg hover:bg-black/5">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-6">
+      <p class="text-gray-600 mb-6">Use the buttons below. You do not need to know any code — just fill the form and save.</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+        <button data-tab="animals" class="tab-btn choice active">Animals for adoption</button>
+        <button data-tab="camps" class="tab-btn choice">Adoption camps</button>
+        <button data-tab="virtual" class="tab-btn choice">Virtual adoption</button>
+      </div>
+
+      <p id="app-error" class="card p-4 text-red-700 mb-4 hidden"></p>
+      <p id="app-ok" class="card p-4 text-green-800 mb-4 hidden"></p>
+
+      <!-- ANIMALS LIST -->
+      <section id="animals-panel">
+        <form id="adoption-history-form" class="card p-5 mb-5">
+          <h2 class="text-lg font-extrabold">Older adoptions</h2>
+          <p class="text-sm text-gray-500 mb-3">Adoptions from before you kept a record of each animal. This number is added on the homepage and is not listed here.</p>
+          <div class="flex flex-wrap gap-2 items-center">
+            <input id="historical-adoptions" class="field max-w-xs" type="number" min="0" step="1" value="0" />
+            <button class="bg-clay text-white font-bold px-4 py-2.5 rounded-xl" type="submit">Save older total</button>
+          </div>
+        </form>
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h2 class="text-xl font-extrabold">Animals</h2>
+          <button id="add-animal-btn" class="bg-clay text-white font-bold px-4 py-2.5 rounded-xl">+ Add an animal</button>
+        </div>
+        <div id="animals-list" class="grid sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- CAMPS LIST -->
+      <section id="camps-panel" class="hidden">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h2 class="text-xl font-extrabold">Camps</h2>
+          <button id="add-camp-btn" class="bg-clay text-white font-bold px-4 py-2.5 rounded-xl">+ Add a camp</button>
+        </div>
+        <div id="camps-list" class="space-y-3"></div>
+      </section>
+
+      <section id="virtual-panel" class="hidden">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-extrabold">Virtual adoption</h2>
+            <p class="text-sm text-gray-500">These cards appear on the Paltu page and link to the donate page. The monthly charge itself stays in the donation setup.</p>
+          </div>
+          <button id="add-virtual-btn" class="bg-clay text-white font-bold px-4 py-2.5 rounded-xl">+ Add a plan</button>
+        </div>
+        <form id="virtual-form" class="card p-5 mb-4 hidden space-y-3">
+          <input type="hidden" id="virtual-id" />
+          <input id="virtual-name" class="field" placeholder="Plan name, e.g. Sponsor a rescued dog" />
+          <div class="grid grid-cols-2 gap-3">
+            <input id="virtual-emoji" class="field" placeholder="Emoji, e.g. 🐕" maxlength="8" />
+            <input id="virtual-amount" class="field" placeholder="Amount shown, e.g. ₹500/month" />
+          </div>
+          <textarea id="virtual-description" class="field min-h-20" placeholder="What this sponsorship covers"></textarea>
+          <input id="virtual-link" class="field" placeholder="Link, usually donate.html?panel=patron" />
+          <label class="text-sm font-bold"><input id="virtual-hidden" type="checkbox" /> Hide on the website</label>
+          <div class="flex gap-2">
+            <button class="bg-clay text-white font-bold px-4 py-2.5 rounded-xl" type="submit">Save plan</button>
+            <button id="virtual-cancel" class="px-4 py-2.5 rounded-xl border font-bold" type="button">Cancel</button>
+          </div>
+        </form>
+        <div id="virtual-list" class="space-y-3"></div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ANIMAL FORM -->
+  <section id="animal-form-screen" class="hidden min-h-screen">
+    <div class="max-w-2xl mx-auto px-4 py-6">
+      <button data-back="animals" class="back-btn text-sm font-bold text-clay mb-4">← Back to animals</button>
+      <h2 id="animal-form-title" class="text-2xl font-extrabold mb-1">Add an animal</h2>
+      <p class="text-gray-500 mb-6">A photo and a few details are enough. Visitors will see this on the website.</p>
+      <form id="animal-form" class="space-y-5">
+        <input type="hidden" id="animal-id" />
+
+        <div>
+          <p class="font-bold mb-2">Photo</p>
+          <label id="animal-drop" class="drop flex flex-col items-center justify-center p-6 cursor-pointer text-center">
+            <input id="animal-photo" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            <img id="animal-photo-preview" alt="" class="hidden w-full max-h-64 object-cover rounded-xl mb-3" />
+            <span id="animal-photo-hint" class="text-gray-500 font-medium">Tap to choose a photo, or drop one here.<br />A clear face photo works best.</span>
+          </label>
+        </div>
+
+        <div>
+          <label class="font-bold block mb-2" for="animal-name">Name</label>
+          <input id="animal-name" class="field" placeholder="e.g. Bruno" required />
+        </div>
+
+        <div>
+          <p class="font-bold mb-2">What kind of animal?</p>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" class="choice type-btn active" data-type="Dog">Dog</button>
+            <button type="button" class="choice type-btn" data-type="Cat">Cat</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="font-bold block mb-2" for="animal-breed">Breed / type</label>
+          <input id="animal-breed" class="field" placeholder="Indie" value="Indie" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold block mb-2" for="animal-age">Age</label>
+            <input id="animal-age" class="field" placeholder="e.g. 2 years or 4 months" />
+          </div>
+          <div>
+            <p class="font-bold mb-2">Gender</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" class="choice gender-btn active" data-gender="Male">Male</button>
+              <button type="button" class="choice gender-btn" data-gender="Female">Female</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="font-bold block mb-2" for="animal-temperament">Personality / about them</label>
+          <textarea id="animal-temperament" class="field min-h-24" placeholder="Friendly, good with kids, leash-trained..."></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="choice flex items-center gap-2">
+            <input id="animal-vaccinated" type="checkbox" /> Vaccinated
+          </label>
+          <label class="choice flex items-center gap-2">
+            <input id="animal-sterilized" type="checkbox" /> Neutered / spayed
+          </label>
+        </div>
+
+        <div>
+          <label class="font-bold block mb-2" for="animal-notes">Extra notes (optional)</label>
+          <textarea id="animal-notes" class="field min-h-20" placeholder="Anything else a family should know"></textarea>
+        </div>
+
+        <label class="choice flex items-center gap-2">
+          <input id="animal-adopted" type="checkbox" /> Already adopted — hide from the website
+        </label>
+
+        <p id="animal-form-error" class="text-sm text-red-600 hidden"></p>
+        <button id="animal-save-btn" class="w-full bg-clay text-white font-bold py-3.5 rounded-xl">Save and show on website</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CAMP FORM -->
+  <section id="camp-form-screen" class="hidden min-h-screen">
+    <div class="max-w-2xl mx-auto px-4 py-6">
+      <button data-back="camps" class="back-btn text-sm font-bold text-clay mb-4">← Back to camps</button>
+      <h2 id="camp-form-title" class="text-2xl font-extrabold mb-1">Add an adoption camp</h2>
+      <p class="text-gray-500 mb-6">People will see the date, place, and a short description on the Paltu page.</p>
+      <form id="camp-form" class="space-y-5">
+        <input type="hidden" id="camp-id" />
+
+        <div>
+          <p class="font-bold mb-2">Poster photo (optional)</p>
+          <label id="camp-drop" class="drop flex flex-col items-center justify-center p-6 cursor-pointer text-center">
+            <input id="camp-photo" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            <img id="camp-photo-preview" alt="" class="hidden w-full max-h-64 object-cover rounded-xl mb-3" />
+            <span id="camp-photo-hint" class="text-gray-500 font-medium">Tap to add a poster, or skip this.</span>
+          </label>
+        </div>
+
+        <div>
+          <label class="font-bold block mb-2" for="camp-title">Camp name</label>
+          <input id="camp-title" class="field" placeholder="e.g. Paltu Adoption Drive" required />
+        </div>
+
+        <div>
+          <label class="font-bold block mb-2" for="camp-organizer">Who is organising?</label>
+          <input id="camp-organizer" class="field" value="AWH — Paltu" />
+        </div>
+
+        <div>
+          <p class="font-bold mb-2">When is it?</p>
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <button type="button" class="choice date-type-btn active" data-datetype="once">On a specific date</button>
+            <button type="button" class="choice date-type-btn" data-datetype="recurring">It happens regularly</button>
+          </div>
+          <div id="once-fields">
+            <label class="font-bold block mb-2" for="camp-date">Date</label>
+            <input id="camp-date" type="date" class="field" />
+          </div>
+          <div id="recurring-fields" class="hidden grid grid-cols-2 gap-3">
+            <div>
+              <label class="font-bold block mb-2" for="camp-month">Month label</label>
+              <input id="camp-month" class="field" placeholder="Every" />
+            </div>
+            <div>
+              <label class="font-bold block mb-2" for="camp-day">Day label</label>
+              <input id="camp-day" class="field" placeholder="3rd Sun" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="font-bold block mb-2" for="camp-location">Where?</label>
+          <input id="camp-location" class="field" placeholder="Area, landmark, city" />
+        </div>
+
+        <div>
+          <label class="font-bold block mb-2" for="camp-description">What should people know?</label>
+          <textarea id="camp-description" class="field min-h-24" placeholder="Who can come, what animals will be there, what to bring..."></textarea>
+        </div>
+
+        <div>
+          <label class="font-bold block mb-2" for="camp-link">More details link (optional)</label>
+          <input id="camp-link" class="field" placeholder="https://instagram.com/..." />
+          <p class="text-xs text-gray-400 mt-1">Instagram, WhatsApp, or a map link. Leave blank if you don't have one yet.</p>
+        </div>
+
+        <label class="choice flex items-center gap-2">
+          <input id="camp-hidden" type="checkbox" /> Hide this camp from the website
+        </label>
+
+        <p id="camp-form-error" class="text-sm text-red-600 hidden"></p>
+        <button id="camp-save-btn" class="w-full bg-clay text-white font-bold py-3.5 rounded-xl">Save camp</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const API_BASE = location.hostname === "localhost" || location.hostname === "127.0.0.1"
+      ? "http://localhost:3001"
+      : "https://awh-autopay.onrender.com";
+    const SESSION_KEY = "paltu_admin_password";
+
+    let animals = [];
+    let camps = [];
+    let virtualPlans = [];
+    let animalType = "Dog";
+    let animalGender = "Male";
+    let animalImage = "";
+    let campDateType = "once";
+    let campImage = "";
+
+    const $ = (id) => document.getElementById(id);
+
+    function password() {
+      return sessionStorage.getItem(SESSION_KEY) || "";
+    }
+
+    function showOnly(id) {
+      ["login-screen", "app-screen", "animal-form-screen", "camp-form-screen"].forEach((key) => {
+        $(key).classList.toggle("hidden", key !== id);
+      });
+    }
+
+    function showTab(tab) {
+      $("animals-panel").classList.toggle("hidden", tab !== "animals");
+      $("camps-panel").classList.toggle("hidden", tab !== "camps");
+      $("virtual-panel").classList.toggle("hidden", tab !== "virtual");
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+    }
+
+    function flash(ok, message) {
+      $("app-ok").classList.toggle("hidden", !ok);
+      $("app-error").classList.toggle("hidden", ok);
+      $(ok ? "app-ok" : "app-error").textContent = message;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setFormError(id, message) {
+      const el = $(id);
+      el.textContent = message || "";
+      el.classList.toggle("hidden", !message);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function api(path, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      if (password()) {
+        headers["X-Paltu-Admin"] = password();
+        headers["X-Catalog-Admin"] = password();
+      }
+      if (options.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+      const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 404) {
+        throw new Error("Saving isn’t available right now. Please try again in a little while.");
+      }
+      if (!res.ok || data.success === false) {
+        throw new Error(data.error || "Something went wrong. Please try again.");
+      }
+      return data;
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) {
+          reject(new Error("Please choose a photo (JPG or PNG)."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read that photo."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("That file does not look like a photo."));
+          img.onload = () => {
+            const max = 900;
+            let { width, height } = img;
+            if (width > max || height > max) {
+              const scale = Math.min(max / width, max / height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+            if (dataUrl.length > 1400000) {
+              reject(new Error("That photo is still too large. Try a clearer, smaller picture."));
+              return;
+            }
+            resolve(dataUrl);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function bindDrop(dropId, inputId, previewId, hintId, onReady) {
+      const drop = $(dropId);
+      const input = $(inputId);
+      const preview = $(previewId);
+      const hint = $(hintId);
+
+      async function handleFile(file) {
+        try {
+          const dataUrl = await compressImage(file);
+          preview.src = dataUrl;
+          preview.classList.remove("hidden");
+          hint.textContent = "Looks good. You can tap again to change the photo.";
+          onReady(dataUrl);
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      drop.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        drop.classList.add("over");
+      });
+      drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+      drop.addEventListener("drop", (e) => {
+        e.preventDefault();
+        drop.classList.remove("over");
+        const file = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleFile(file);
+      });
+      input.addEventListener("change", () => {
+        if (input.files && input.files[0]) handleFile(input.files[0]);
+      });
+    }
+
+    function photoBox(src, name) {
+      if (src) return `<img src="${escapeHtml(src)}" alt="${escapeHtml(name)}" class="w-full h-full object-cover">`;
+      return `<div class="w-full h-full flex items-center justify-center text-terracotta/50 text-sm font-bold">No photo yet</div>`;
+    }
+
+    function renderAnimals() {
+      if (!animals.length) {
+        $("animals-list").innerHTML = `<div class="card p-6 text-gray-500 sm:col-span-2">No animals yet. Tap “Add an animal” to list the first one.</div>`;
+        return;
+      }
+      $("animals-list").innerHTML = animals.map((a) => `
+        <article class="card overflow-hidden">
+          <div class="h-44 bg-peach-tint">${photoBox(a.image, a.name)}</div>
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <h3 class="font-extrabold text-lg">${escapeHtml(a.name)}</h3>
+              <span class="text-xs font-bold px-2 py-1 rounded-full ${a.adopted ? "bg-gray-100 text-gray-500" : "bg-peach-tint text-clay"}">${a.adopted ? "Adopted" : "On website"}</span>
+            </div>
+            <p class="text-sm text-gray-500">${escapeHtml(a.species || "")} · ${escapeHtml(a.age || "")} · ${escapeHtml(a.gender || "")}</p>
+            <p class="text-sm text-gray-600 mt-2">${escapeHtml(a.temperament || "")}</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <button data-edit-animal="${escapeHtml(a.id)}" class="px-3 py-2 rounded-lg bg-clay text-white text-sm font-bold">Edit</button>
+              <button data-toggle-adopted="${escapeHtml(a.id)}" class="px-3 py-2 rounded-lg bg-peach-tint text-clay text-sm font-bold">${a.adopted ? "Show again" : "Mark adopted"}</button>
+              <button data-delete-animal="${escapeHtml(a.id)}" class="px-3 py-2 rounded-lg bg-red-50 text-red-700 text-sm font-bold">Remove</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderCamps() {
+      if (!camps.length) {
+        $("camps-list").innerHTML = `<div class="card p-6 text-gray-500">No camps yet. Tap “Add a camp” when you have one coming up.</div>`;
+        return;
+      }
+      $("camps-list").innerHTML = camps.map((c) => `
+        <article class="card p-4 flex gap-4 flex-wrap md:flex-nowrap">
+          <div class="w-16 text-center border border-black/10 rounded-xl overflow-hidden shrink-0">
+            <div class="bg-clay text-white text-[10px] font-extrabold uppercase py-1">${escapeHtml(c.month || "")}</div>
+            <div class="font-extrabold text-clay py-2">${escapeHtml(c.day || "")}</div>
+          </div>
+          <div class="flex-1 min-w-[180px]">
+            <p class="text-xs font-bold text-clay uppercase">${escapeHtml(c.organizer || "")}</p>
+            <h3 class="font-extrabold">${escapeHtml(c.title)}</h3>
+            <p class="text-sm text-gray-600">${escapeHtml(c.description || "")}</p>
+            <p class="text-xs text-gray-400 mt-1">${escapeHtml(c.location || "")}</p>
+            <p class="text-xs mt-1 ${c.hidden ? "text-gray-400" : "text-green-700"}">${c.hidden ? "Hidden from website" : "Showing on website"}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 items-start">
+            <button data-edit-camp="${escapeHtml(c.id)}" class="px-3 py-2 rounded-lg bg-clay text-white text-sm font-bold">Edit</button>
+            <button data-delete-camp="${escapeHtml(c.id)}" class="px-3 py-2 rounded-lg bg-red-50 text-red-700 text-sm font-bold">Remove</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function loadLists() {
+      const [animalData, campData] = await Promise.all([
+        api("/paltu/admin/animals"),
+        api("/paltu/admin/camps"),
+      ]);
+      animals = animalData.animals || [];
+      camps = campData.camps || [];
+      try {
+        const history = await api("/paltu/history");
+        $("historical-adoptions").value = history.historicalAdoptions || 0;
+      } catch (_err) {}
+      renderAnimals();
+      renderCamps();
+      try {
+        const virtualData = await api("/catalog/admin/virtual-adoption");
+        virtualPlans = virtualData.plans || [];
+        renderVirtual();
+      } catch (_err) {
+        virtualPlans = [];
+        $("virtual-list").innerHTML = `<p class="text-gray-500">Virtual plans could not be loaded. Use the same password as the Paltu admin.</p>`;
+      }
+    }
+
+    function setChoiceGroup(selector, attr, value) {
+      document.querySelectorAll(selector).forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset[attr] === value);
+      });
+    }
+
+    function resetAnimalForm() {
+      $("animal-form").reset();
+      $("animal-id").value = "";
+      animalType = "Dog";
+      animalGender = "Male";
+      animalImage = "";
+      $("animal-breed").value = "Indie";
+      $("animal-photo-preview").classList.add("hidden");
+      $("animal-photo-preview").src = "";
+      $("animal-photo-hint").innerHTML = "Tap to choose a photo, or drop one here.<br />A clear face photo works best.";
+      setChoiceGroup(".type-btn", "type", "Dog");
+      setChoiceGroup(".gender-btn", "gender", "Male");
+      setFormError("animal-form-error", "");
+      $("animal-form-title").textContent = "Add an animal";
+    }
+
+    function fillAnimalForm(a) {
+      resetAnimalForm();
+      $("animal-id").value = a.id;
+      $("animal-name").value = a.name || "";
+      $("animal-breed").value = a.breed || (String(a.species || "").split("·")[1] || "Indie").trim();
+      $("animal-age").value = a.age || "";
+      $("animal-temperament").value = a.temperament || "";
+      $("animal-notes").value = a.notes || "";
+      $("animal-vaccinated").checked = !!a.vaccinated;
+      $("animal-sterilized").checked = !!a.sterilized;
+      $("animal-adopted").checked = !!a.adopted;
+      animalType = a.type || (String(a.species || "").toLowerCase().includes("cat") ? "Cat" : "Dog");
+      animalGender = a.gender || "Male";
+      animalImage = a.image || "";
+      setChoiceGroup(".type-btn", "type", animalType);
+      setChoiceGroup(".gender-btn", "gender", animalGender);
+      if (animalImage) {
+        $("animal-photo-preview").src = animalImage;
+        $("animal-photo-preview").classList.remove("hidden");
+        $("animal-photo-hint").textContent = "Tap to change the photo.";
+      }
+      $("animal-form-title").textContent = `Edit ${a.name}`;
+    }
+
+    function resetCampForm() {
+      $("camp-form").reset();
+      $("camp-id").value = "";
+      campDateType = "once";
+      campImage = "";
+      $("camp-organizer").value = "AWH — Paltu";
+      $("camp-photo-preview").classList.add("hidden");
+      $("camp-photo-preview").src = "";
+      $("camp-photo-hint").textContent = "Tap to add a poster, or skip this.";
+      setChoiceGroup(".date-type-btn", "datetype", "once");
+      $("once-fields").classList.remove("hidden");
+      $("recurring-fields").classList.add("hidden");
+      setFormError("camp-form-error", "");
+      $("camp-form-title").textContent = "Add an adoption camp";
+    }
+
+    function fillCampForm(c) {
+      resetCampForm();
+      $("camp-id").value = c.id;
+      $("camp-title").value = c.title || "";
+      $("camp-organizer").value = c.organizer || "AWH — Paltu";
+      $("camp-date").value = c.date || "";
+      $("camp-month").value = c.month || "";
+      $("camp-day").value = c.day || "";
+      $("camp-location").value = c.location || "";
+      $("camp-description").value = c.description || "";
+      $("camp-link").value = c.link || "";
+      $("camp-hidden").checked = !!c.hidden;
+      campDateType = c.dateType || (c.date ? "once" : "recurring");
+      campImage = c.image || "";
+      setChoiceGroup(".date-type-btn", "datetype", campDateType);
+      $("once-fields").classList.toggle("hidden", campDateType !== "once");
+      $("recurring-fields").classList.toggle("hidden", campDateType !== "recurring");
+      if (campImage) {
+        $("camp-photo-preview").src = campImage;
+        $("camp-photo-preview").classList.remove("hidden");
+        $("camp-photo-hint").textContent = "Tap to change the poster.";
+      }
+      $("camp-form-title").textContent = `Edit ${c.title}`;
+    }
+
+    async function openApp() {
+      showOnly("app-screen");
+      showTab("animals");
+      try {
+        await loadLists();
+        $("app-error").classList.add("hidden");
+      } catch (err) {
+        flash(false, err.message);
+      }
+    }
+
+    $("login-btn").addEventListener("click", async () => {
+      const value = $("admin-password").value.trim();
+      $("login-error").classList.add("hidden");
+      if (!value) {
+        $("login-error").textContent = "Please enter the admin password.";
+        $("login-error").classList.remove("hidden");
+        return;
+      }
+      $("login-btn").disabled = true;
+      $("login-btn").textContent = "Checking...";
+      try {
+        sessionStorage.setItem(SESSION_KEY, value);
+        await api("/paltu/admin/login", { method: "POST", body: JSON.stringify({ password: value }) });
+        await openApp();
+      } catch (err) {
+        sessionStorage.removeItem(SESSION_KEY);
+        $("login-error").textContent = err.message;
+        $("login-error").classList.remove("hidden");
+      } finally {
+        $("login-btn").disabled = false;
+        $("login-btn").textContent = "Open admin";
+      }
+    });
+
+    $("admin-password").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("login-btn").click();
+    });
+
+    function renderVirtual() {
+      $("virtual-list").innerHTML = virtualPlans.map((plan) => `
+        <article class="card p-4 flex justify-between gap-3">
+          <div>
+            <p class="font-extrabold">${escapeHtml(plan.emoji || "🐾")} ${escapeHtml(plan.name)}</p>
+            <p class="text-sm text-gray-500">${escapeHtml(plan.amount || "")}${plan.hidden ? " · hidden" : ""}</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-edit-virtual="${escapeHtml(plan.id)}" class="px-3 py-2 rounded-lg bg-clay text-white text-sm font-bold">Edit</button>
+            <button type="button" data-delete-virtual="${escapeHtml(plan.id)}" class="px-3 py-2 rounded-lg bg-red-50 text-red-700 text-sm font-bold">Remove</button>
+          </div>
+        </article>`).join("") || `<p class="text-gray-500">No virtual adoption plans yet.</p>`;
+    }
+
+    function resetVirtualForm() {
+      $("virtual-id").value = "";
+      $("virtual-name").value = "";
+      $("virtual-emoji").value = "";
+      $("virtual-amount").value = "";
+      $("virtual-description").value = "";
+      $("virtual-link").value = "donate.html?panel=patron";
+      $("virtual-hidden").checked = false;
+    }
+
+    $("adoption-history-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const saved = await api("/paltu/admin/history", {
+          method: "POST",
+          body: JSON.stringify({ historicalAdoptions: Number($("historical-adoptions").value) || 0 }),
+        });
+        $("historical-adoptions").value = saved.historicalAdoptions || 0;
+        flash(true, "Older adoptions saved. They count on the homepage and stay off this list.");
+      } catch (err) {
+        flash(false, err.message);
+      }
+    });
+
+    $("add-virtual-btn").addEventListener("click", () => {
+      resetVirtualForm();
+      $("virtual-form").classList.remove("hidden");
+    });
+    $("virtual-cancel").addEventListener("click", () => $("virtual-form").classList.add("hidden"));
+    $("virtual-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = $("virtual-id").value;
+      const payload = {
+        id,
+        name: $("virtual-name").value,
+        emoji: $("virtual-emoji").value || "🐾",
+        amount: $("virtual-amount").value,
+        description: $("virtual-description").value,
+        link: $("virtual-link").value || "donate.html?panel=patron",
+        hidden: $("virtual-hidden").checked,
+      };
+      if (!payload.name.trim()) return flash(false, "Please add a name for the plan.");
+      try {
+        if (id) await api(`/catalog/admin/virtual-adoption/${id}/update`, { method: "POST", body: JSON.stringify(payload) });
+        else await api("/catalog/admin/virtual-adoption", { method: "POST", body: JSON.stringify(payload) });
+        $("virtual-form").classList.add("hidden");
+        await loadLists();
+        showTab("virtual");
+        flash(true, "Virtual adoption plan saved.");
+      } catch (err) {
+        flash(false, err.message);
+      }
+    });
+    $("virtual-list").addEventListener("click", async (e) => {
+      const editId = e.target.dataset.editVirtual;
+      const deleteId = e.target.dataset.deleteVirtual;
+      if (editId) {
+        const plan = virtualPlans.find((item) => item.id === editId);
+        if (!plan) return;
+        $("virtual-id").value = plan.id;
+        $("virtual-name").value = plan.name || "";
+        $("virtual-emoji").value = plan.emoji || "";
+        $("virtual-amount").value = plan.amount || "";
+        $("virtual-description").value = plan.description || "";
+        $("virtual-link").value = plan.link || "";
+        $("virtual-hidden").checked = !!plan.hidden;
+        $("virtual-form").classList.remove("hidden");
+      }
+      if (deleteId) {
+        const plan = virtualPlans.find((item) => item.id === deleteId);
+        if (!plan || !confirm(`Remove “${plan.name}”?`)) return;
+        try {
+          await api(`/catalog/admin/virtual-adoption/${deleteId}/delete`, { method: "POST", body: JSON.stringify({}) });
+          await loadLists();
+          showTab("virtual");
+          flash(true, "Plan removed.");
+        } catch (err) {
+          flash(false, err.message);
+        }
+      }
+    });
+
+    $("logout-btn").addEventListener("click", () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      $("admin-password").value = "";
+      showOnly("login-screen");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => showTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".back-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showOnly("app-screen");
+        showTab(btn.dataset.back);
+      });
+    });
+
+    $("add-animal-btn").addEventListener("click", () => {
+      resetAnimalForm();
+      showOnly("animal-form-screen");
+    });
+
+    $("add-camp-btn").addEventListener("click", () => {
+      resetCampForm();
+      showOnly("camp-form-screen");
+    });
+
+    document.querySelectorAll(".type-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        animalType = btn.dataset.type;
+        setChoiceGroup(".type-btn", "type", animalType);
+      });
+    });
+
+    document.querySelectorAll(".gender-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        animalGender = btn.dataset.gender;
+        setChoiceGroup(".gender-btn", "gender", animalGender);
+      });
+    });
+
+    document.querySelectorAll(".date-type-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        campDateType = btn.dataset.datetype;
+        setChoiceGroup(".date-type-btn", "datetype", campDateType);
+        $("once-fields").classList.toggle("hidden", campDateType !== "once");
+        $("recurring-fields").classList.toggle("hidden", campDateType !== "recurring");
+      });
+    });
+
+    bindDrop("animal-drop", "animal-photo", "animal-photo-preview", "animal-photo-hint", (url) => { animalImage = url; });
+    bindDrop("camp-drop", "camp-photo", "camp-photo-preview", "camp-photo-hint", (url) => { campImage = url; });
+
+    $("animals-list").addEventListener("click", async (e) => {
+      const editId = e.target.dataset.editAnimal;
+      const deleteId = e.target.dataset.deleteAnimal;
+      const toggleId = e.target.dataset.toggleAdopted;
+      if (editId) {
+        const animal = animals.find((a) => a.id === editId);
+        if (!animal) return;
+        fillAnimalForm(animal);
+        showOnly("animal-form-screen");
+      }
+      if (deleteId) {
+        const animal = animals.find((a) => a.id === deleteId);
+        if (!animal) return;
+        if (!confirm(`Remove ${animal.name} from the website? You can add them again later.`)) return;
+        try {
+          await api(`/paltu/admin/animals/${deleteId}/delete`, { method: "POST", body: JSON.stringify({}) });
+          await loadLists();
+          flash(true, `${animal.name} has been removed.`);
+        } catch (err) {
+          flash(false, err.message);
+        }
+      }
+      if (toggleId) {
+        const animal = animals.find((a) => a.id === toggleId);
+        if (!animal) return;
+        try {
+          await api(`/paltu/admin/animals/${toggleId}/update`, {
+            method: "POST",
+            body: JSON.stringify({ ...animal, adopted: !animal.adopted }),
+          });
+          await loadLists();
+          flash(true, animal.adopted ? `${animal.name} is on the website again.` : `${animal.name} is marked as adopted and hidden.`);
+        } catch (err) {
+          flash(false, err.message);
+        }
+      }
+    });
+
+    $("camps-list").addEventListener("click", async (e) => {
+      const editId = e.target.dataset.editCamp;
+      const deleteId = e.target.dataset.deleteCamp;
+      if (editId) {
+        const camp = camps.find((c) => c.id === editId);
+        if (!camp) return;
+        fillCampForm(camp);
+        showOnly("camp-form-screen");
+      }
+      if (deleteId) {
+        const camp = camps.find((c) => c.id === deleteId);
+        if (!camp) return;
+        if (!confirm(`Remove “${camp.title}” from the website?`)) return;
+        try {
+          await api(`/paltu/admin/camps/${deleteId}/delete`, { method: "POST", body: JSON.stringify({}) });
+          await loadLists();
+          flash(true, "Camp removed.");
+        } catch (err) {
+          flash(false, err.message);
+        }
+      }
+    });
+
+    $("animal-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setFormError("animal-form-error", "");
+      const payload = {
+        name: $("animal-name").value,
+        type: animalType,
+        breed: $("animal-breed").value,
+        age: $("animal-age").value,
+        gender: animalGender,
+        temperament: $("animal-temperament").value,
+        notes: $("animal-notes").value,
+        vaccinated: $("animal-vaccinated").checked,
+        sterilized: $("animal-sterilized").checked,
+        adopted: $("animal-adopted").checked,
+        image: animalImage,
+      };
+      if (!payload.name.trim()) return setFormError("animal-form-error", "Please add the animal's name.");
+      $("animal-save-btn").disabled = true;
+      $("animal-save-btn").textContent = "Saving...";
+      try {
+        const id = $("animal-id").value;
+        if (id) {
+          await api(`/paltu/admin/animals/${id}/update`, { method: "POST", body: JSON.stringify(payload) });
+        } else {
+          await api("/paltu/admin/animals", { method: "POST", body: JSON.stringify(payload) });
+        }
+        await loadLists();
+        showOnly("app-screen");
+        showTab("animals");
+        flash(true, `${payload.name.trim()} is saved. Open the website to see the listing.`);
+      } catch (err) {
+        setFormError("animal-form-error", err.message);
+      } finally {
+        $("animal-save-btn").disabled = false;
+        $("animal-save-btn").textContent = "Save and show on website";
+      }
+    });
+
+    $("camp-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setFormError("camp-form-error", "");
+      const payload = {
+        title: $("camp-title").value,
+        organizer: $("camp-organizer").value,
+        dateType: campDateType,
+        date: $("camp-date").value,
+        month: $("camp-month").value,
+        day: $("camp-day").value,
+        location: $("camp-location").value,
+        description: $("camp-description").value,
+        link: $("camp-link").value,
+        hidden: $("camp-hidden").checked,
+        image: campImage,
+      };
+      if (!payload.title.trim()) return setFormError("camp-form-error", "Please add a name for the camp.");
+      if (campDateType === "once" && !payload.date) return setFormError("camp-form-error", "Please pick the camp date.");
+      if (campDateType === "recurring" && (!payload.month.trim() || !payload.day.trim())) {
+        return setFormError("camp-form-error", "Please fill both labels, e.g. Every and 3rd Sun.");
+      }
+      $("camp-save-btn").disabled = true;
+      $("camp-save-btn").textContent = "Saving...";
+      try {
+        const id = $("camp-id").value;
+        if (id) {
+          await api(`/paltu/admin/camps/${id}/update`, { method: "POST", body: JSON.stringify(payload) });
+        } else {
+          await api("/paltu/admin/camps", { method: "POST", body: JSON.stringify(payload) });
+        }
+        await loadLists();
+        showOnly("app-screen");
+        showTab("camps");
+        flash(true, "Camp saved. Open the website to see it.");
+      } catch (err) {
+        setFormError("camp-form-error", err.message);
+      } finally {
+        $("camp-save-btn").disabled = false;
+        $("camp-save-btn").textContent = "Save camp";
+      }
+    });
+
+    if (password()) {
+      openApp().catch(() => {
+        sessionStorage.removeItem(SESSION_KEY);
+        showOnly("login-screen");
+      });
+    }
+  </script>
+</body>
+
+</html>
