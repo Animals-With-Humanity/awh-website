@@ -357,19 +357,29 @@
         <form id="form-camp" class="hidden bg-white rounded-2xl border border-black/5 shadow-sm p-6 md:p-8 space-y-5" novalidate>
           <div>
             <h3 class="text-xl font-extrabold text-gray-900">Register your puppies or kittens for an adoption camp</h3>
-            <p class="text-sm text-gray-600 mt-2">Help them get a chance to be adopted. You'll get a confirmation call after we verify these details.</p>
+            <p class="text-sm text-gray-600 mt-2">The camp is on <span class="font-semibold text-gray-900">25, 26 and 27 December 2026</span>. Help them get a chance to be adopted. You'll get a confirmation call after we verify these details.</p>
           </div>
           <div class="rounded-xl bg-peach-tint/70 border border-terracotta/15 p-4 text-sm text-gray-700 space-y-2">
             <p class="font-bold text-gray-900">Please follow these guidelines</p>
             <ul class="list-disc pl-5 space-y-1">
               <li><span class="font-semibold">Health:</span> Deworming is required, and vaccination is strongly preferred.</li>
               <li><span class="font-semibold">Check:</span> Puppies and kittens should be free of ticks, fleas, and illness that could spread to others.</li>
-              <li><span class="font-semibold">Arrival:</span> Please reach the camp by 1:00 pm.</li>
+              <li><span class="font-semibold">Arrival:</span> Please reach the camp by 1:00 pm on each day you are coming (25, 26 or 27 December 2026).</li>
               <li><span class="font-semibold">Caretaker:</span> At least one caretaker must stay with them until they are taken back.</li>
               <li><span class="font-semibold">Care kit:</span> Food, newspapers, tissues, and wipes are a real help. Volunteers will be there to manage the animals.</li>
             </ul>
             <p>These guidelines keep the animals well and the camp calm.</p>
           </div>
+          <fieldset>
+            <legend class="text-sm font-semibold text-gray-800">Which days will you be at the camp? <span class="text-clay">*</span></legend>
+            <p class="mt-1 text-xs font-normal text-gray-500">Choose one day, more than one day, or all three days.</p>
+            <div class="mt-2 flex flex-col gap-2 text-sm font-normal">
+              <label class="inline-flex items-center gap-2"><input type="checkbox" name="campDaysAll" value="All three days" /> All three days</label>
+              <label class="inline-flex items-center gap-2"><input type="checkbox" name="campDay" value="25 December 2026" /> 25 December 2026</label>
+              <label class="inline-flex items-center gap-2"><input type="checkbox" name="campDay" value="26 December 2026" /> 26 December 2026</label>
+              <label class="inline-flex items-center gap-2"><input type="checkbox" name="campDay" value="27 December 2026" /> 27 December 2026</label>
+            </div>
+          </fieldset>
           <label class="block text-sm font-semibold text-gray-800">Email <span class="text-clay">*</span>
             <input name="email" type="email" required maxlength="120" autocomplete="email" class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 font-normal outline-none focus:border-clay" />
           </label>
@@ -813,6 +823,17 @@
       });
     });
 
+    const campAllDays = document.querySelector('#form-camp input[name="campDaysAll"]');
+    const campDayBoxes = document.querySelectorAll('#form-camp input[name="campDay"]');
+    campAllDays.addEventListener("change", () => {
+      if (campAllDays.checked) campDayBoxes.forEach((box) => { box.checked = false; });
+    });
+    campDayBoxes.forEach((box) => {
+      box.addEventListener("change", () => {
+        if (box.checked) campAllDays.checked = false;
+      });
+    });
+
     document.getElementById("form-foster").addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
@@ -869,6 +890,15 @@
         showFormMessage(form, "error", "Please upload a JPG, PNG, WEBP, or PDF.");
         return;
       }
+      const allDays = data.get("campDaysAll") === "All three days";
+      const pickedDays = data.getAll("campDay").map(String);
+      const days = allDays || pickedDays.length === 3
+        ? "All three days"
+        : pickedDays.join(", ");
+      if (!days) {
+        showFormMessage(form, "error", "Please choose the days you will be at the camp.");
+        return;
+      }
       const count = Number(data.get("animalCount"));
       if (!count || count < 1 || !data.get("species") || !data.get("age") || !data.get("dewormed")) {
         showFormMessage(form, "error", "Please tell us how many animals, who they are, their age, and whether they are dewormed.");
@@ -897,6 +927,7 @@
         whatsapp: String(data.get("whatsapp")).trim(),
         idDocument,
         animalCount: String(count),
+        days,
         species: data.get("species"),
         age: data.get("age"),
         dewormed: data.get("dewormed"),
