@@ -806,22 +806,57 @@
       }
     }
 
+    const formNames = { foster: true, camp: true, adopt: true };
+
+    function showFormTab(name) {
+      const tab = document.querySelector(`.form-tab[data-form="${name}"]`);
+      if (!tab) return;
+      document.querySelectorAll(".form-tab").forEach((item) => {
+        const on = item === tab;
+        item.classList.toggle("bg-clay", on);
+        item.classList.toggle("text-white", on);
+        item.classList.toggle("bg-white", !on);
+        item.classList.toggle("text-clay", !on);
+        item.classList.toggle("border", !on);
+        item.classList.toggle("border-clay/20", !on);
+      });
+      Object.keys(formNames).forEach((key) => {
+        document.getElementById(`form-${key}`).classList.toggle("hidden", key !== name);
+      });
+    }
+
+    function formFromLink() {
+      const query = new URLSearchParams(location.search).get("form");
+      if (formNames[query]) return query;
+      const hash = location.hash.replace(/^#/, "");
+      if (hash === "register" || hash === "register-foster" || hash === "foster") return "foster";
+      if (hash === "register-camp" || hash === "camp") return "camp";
+      if (hash === "register-adopt" || hash === "adopt") return "adopt";
+      return "";
+    }
+
+    function openFormFromLink() {
+      const name = formFromLink();
+      if (!name) return;
+      showFormTab(name);
+      if (location.hash.replace(/^#/, "") !== "register") {
+        const section = document.getElementById("register");
+        if (section) section.scrollIntoView();
+      }
+    }
+
     document.querySelectorAll(".form-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        document.querySelectorAll(".form-tab").forEach((item) => {
-          const on = item === tab;
-          item.classList.toggle("bg-clay", on);
-          item.classList.toggle("text-white", on);
-          item.classList.toggle("bg-white", !on);
-          item.classList.toggle("text-clay", !on);
-          item.classList.toggle("border", !on);
-          item.classList.toggle("border-clay/20", !on);
-        });
-        ["foster", "camp", "adopt"].forEach((name) => {
-          document.getElementById(`form-${name}`).classList.toggle("hidden", name !== tab.dataset.form);
-        });
+        showFormTab(tab.dataset.form);
+        const url = new URL(location.href);
+        url.searchParams.set("form", tab.dataset.form);
+        url.hash = "register";
+        history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
       });
     });
+
+    openFormFromLink();
+    window.addEventListener("hashchange", openFormFromLink);
 
     const campAllDays = document.querySelector('#form-camp input[name="campDaysAll"]');
     const campDayBoxes = document.querySelectorAll('#form-camp input[name="campDay"]');
